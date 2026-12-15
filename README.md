@@ -29,6 +29,7 @@ Looking for a job in Germany is a full-time job of its own:
 | 📄 **Tailors** | One tap writes a CV in the ad's wording, only from your real experience, as a clean PDF, plus ready answers for the application form. |
 | ✅ **Checks** | An ATS keyword check shows which of the ad's keywords your CV covers, word for word. Every number in a CV is checked against your profile. |
 | 📬 **Follows through** | Tracks each application from Applied to Offer, writes a polite follow-up after 7 days of silence and sends a short weekly email. |
+| 🎤 **Prepares** | Interview prep with likely questions and model answers, practice with feedback, a review after each round and, after a rejection, a development plan. |
 | ✋ **Stays honest** | Nothing is ever sent without you. You review, you apply. |
 
 <p align="center">
@@ -42,14 +43,37 @@ Looking for a job in Germany is a full-time job of its own:
 
 ```mermaid
 flowchart LR
-  A[Company career systems<br>Greenhouse, Lever, Ashby,<br>SmartRecruiters, Personio,<br>Workable, Recruitee, Workday] --> H
-  B[Public job boards<br>Bundesagentur für Arbeit,<br>Arbeitnow] --> H
-  H[Hunter<br>scheduled cloud jobs] --> D[(Database<br>Frankfurt, EU)]
-  D --> S[Scoring<br>fast AI model] --> D
-  D --> W[Web app]
-  W --> C[Tailored CV and answers<br>stronger AI model]
-  C --> P[PDF built in the browser]
-  D --> E[Weekly email]
+  subgraph FIND[1. Find]
+    direction TB
+    A[Company career systems<br>Greenhouse, Lever, Ashby,<br>SmartRecruiters, Personio,<br>Workable, Recruitee, Workday] --> H
+    B[Public job boards<br>Bundesagentur für Arbeit,<br>Arbeitnow] --> H
+    H[Hunter<br>scheduled cloud jobs] --> D[(Database<br>Frankfurt, EU)]
+    D --> S[Scoring 0 to 100<br>fast AI model]
+  end
+  subgraph APPLY[2. Apply]
+    direction TB
+    S --> C[Tailored CV and form answers<br>stronger AI model]
+    C --> K[ATS keyword check]
+    K --> P[PDF built in the browser]
+    P --> U[You apply yourself]
+  end
+  subgraph TRACK[3. Track and prepare]
+    direction TB
+    U --> T[Pipeline<br>Applied, Interview, Offer, Rejected]
+    T --> F[Follow-up email<br>after 7 days of silence]
+    T --> I[Interview prep<br>likely questions, model answers,<br>practice with feedback]
+    I --> N[Interview notes<br>review after each round]
+  end
+  subgraph GROW[4. Learn and grow]
+    direction TB
+    N --> O{Outcome}
+    O -->|Offer| W[🎉 Done]
+    O -->|Rejected| V[Development plan<br>with a training programme]
+    V --> R[Career roadmap<br>and LinkedIn post ideas]
+    T -.->|every decision| L[Weekly learning:<br>new scoring rules you approve]
+    L -.-> S
+  end
+  D --> E[Weekly email<br>best new roles and follow-ups]
 ```
 
 1. **Hunt.** Scheduled jobs pull roles straight from the hiring systems companies use, plus public boards. Going to the source means fewer expired and duplicate ads. A duplicate check by title and company spots reposts.
@@ -57,6 +81,10 @@ flowchart LR
 3. **Score.** A fast model scores each new role for each person against their profile and their own rules (German level, seniority, roles to skip).
 4. **Learn.** Every Save, Applied and Not interested is a lesson. Once a week GetHired proposes a scoring rule from the decisions it got wrong, tests it on past decisions and waits for the person to approve it.
 5. **Write.** A stronger model writes the tailored CV and form answers. The PDF is built in the browser, so no document leaves the device to be rendered.
+6. **Check.** An ATS keyword check lists the ad's keywords and shows, word for word, which ones the CV covers and which ones the person has but words differently.
+7. **Track.** After applying, each role moves through Applied, Interview, Offer or Rejected. After 7 days without a reply, GetHired drafts a short, polite follow-up email.
+8. **Prepare.** Interview prep lists the questions this role is likely to ask, with model answers built from the person's real background, and gives feedback on practice answers, typed or spoken.
+9. **Review and grow.** Interview notes are reviewed after each round for weak points. After a rejection, GetHired builds a development plan with a training programme. Across all roles, the career roadmap groups the most common gaps into a plan, and LinkedIn post ideas help recruiters for those roles find the person.
 
 ## Product decisions
 
